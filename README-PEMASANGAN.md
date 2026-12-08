@@ -103,6 +103,29 @@ Model dilatih ulang dari tabel `training_data` setiap ada pendaftaran, sehingga 
   dan siapkan data uji terpisah untuk menghitung akurasi.
 - Testimoni dan statistik di landing page masih contoh. Alamat/telepon ada di `config/clinic.php`.
 
-## Belum dikerjakan (tahap berikutnya)
+## Tahap 2 — melengkapi sesuai folder `desaindanalur/` (sudah diterapkan)
 
-Halaman dokter (antrean, rekam medis, tindakan final), menu Rekam Medis dan Laporan admin (cetak), pembayaran Midtrans.
+Mengikuti use case, activity diagram, class diagram, dan mockup di `desaindanalur/`:
+
+| Peran | Menu | Keterangan |
+|---|---|---|
+| Admin | Dashboard, Pendaftaran Pasien, Data Pasien, Data Training | sudah ada di tahap 1; pendaftaran kini mencatat **admin penginput** (`admin_id` = id_user_admin) dan bisa dibatalkan selama belum diperiksa |
+| Admin | **Rekam Medis** | daftar rekam medis per periode + riwayat tiap pasien (tombol "Riwayat" di Data Pasien) dan **Cetak Riwayat** |
+| Admin | **Laporan** | laporan medis per periode/status, rekap per kategori, **kesesuaian Naive Bayes vs tindakan final dokter**, Cetak (PDF via browser) & Ekspor CSV |
+| Dokter | **Antrean Hari Ini** | kartu Pasien Hari Ini / Menunggu / Selesai / Pasien Berikutnya + tabel rekomendasi diagnosa NB, tombol **Periksa** |
+| Dokter | **Periksa (Detail Rekam Medis)** | data pasien, riwayat kunjungan sebelumnya, keluhan & diagnosa NB, input **Tindakan Final** + catatan → status antrean menjadi **Selesai** |
+| Dokter | **Riwayat Pasien**, **Rekam Medis** | cari pasien & lihat/cetak riwayat |
+
+Tabel baru: `medical_records` (rekam medis: registration_id, doctor_id, final_action, doctor_notes).
+Logo klinik: `public/images/logo-fatie.png` (dipotong dari `desaindanalur/logo sticker remove bg.png`), favicon `public/images/favicon.png`.
+Telepon/WA klinik diambil dari logo (0822-9996-0559) — ubah di `.env` (`CLINIC_PHONE`, `CLINIC_WHATSAPP`) bila berbeda.
+
+### Data demo (fiktif)
+```bash
+php artisan db:seed --class=DemoDataSeeder     # isi pasien, antrean hari ini, rekam medis contoh
+php artisan migrate:fresh --seed               # kosongkan lagi (hanya akun + data latih)
+```
+
+## Belum dikerjakan
+
+Pembayaran Midtrans (di luar use case pada desaindanalur).

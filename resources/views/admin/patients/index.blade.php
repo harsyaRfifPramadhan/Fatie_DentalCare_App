@@ -25,6 +25,7 @@
                         <td class="muted">{{ $p->created_at->translatedFormat('d M Y') }}</td>
                         <td>
                             <div class="actions">
+                                <a class="btn btn-soft btn-sm" href="{{ route('records.history', $p) }}">Riwayat</a>
                                 <a class="btn btn-outline btn-sm" href="{{ route('admin.patients.edit', $p) }}">Ubah</a>
                                 <form method="POST" action="{{ route('admin.patients.destroy', $p) }}" onsubmit="return confirm('Hapus pasien ini beserta seluruh riwayat pendaftarannya?')">
                                     @csrf @method('DELETE')

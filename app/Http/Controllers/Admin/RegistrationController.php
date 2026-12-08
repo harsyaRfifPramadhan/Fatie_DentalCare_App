@@ -50,13 +50,16 @@ class RegistrationController extends Controller
         $result = $classifier->classify($data['complaint']);
 
         // 4) simpan ke database
-        DB::transaction(function () use ($data, $result) {
+        $adminId = $request->user()->id;
+
+        DB::transaction(function () use ($data, $result, $adminId) {
             $patient = Patient::firstOrCreate(
                 ['name' => $data['name'], 'phone' => $data['phone']]
             );
 
             Registration::create([
                 'patient_id' => $patient->id,
+                'admin_id' => $adminId,
                 'visit_date' => $data['visit_date'],
                 'visit_time' => $data['visit_time'],
                 'complaint' => $data['complaint'],
@@ -70,5 +73,16 @@ class RegistrationController extends Controller
         return redirect()
             ->route('admin.registrations.index', ['date' => $data['visit_date']])
             ->with('success', 'Pendaftaran dan Klasifikasi Berhasil');
+    }
+
+    /** Batalkan pendaftaran yang belum diperiksa */
+    public function destroy(Registration $registration): RedirectResponse
+    {
+        if ($registration->isDone()) {
+            return back()->with('error', 'Pendaftaran yang sudah diperiksa tidak dapat dihapus.');
+        }
+        $registration->delete();
+
+        return back()->with('success', 'Pendaftaran dibatalkan.');
     }
 }

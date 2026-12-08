@@ -59,3 +59,8 @@ img, svg { max-width: 100%; display: block; }
 .alert { padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
 .alert-success { background: var(--teal-soft); color: var(--teal-dark); }
 .alert-error { background: #fdeceb; color: var(--red); }
+
+/* Logo klinik (public/images/logo-fatie.png) */
+.logo-img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.logo-img-lg { width: 88px; height: 88px; }
+.logo-img-wrap { background: #fff; border-radius: 12px; padding: 3px; display: inline-flex; }

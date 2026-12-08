@@ -16,11 +16,10 @@
                     <td>{{ $r->time_label }}</td>
                     <td><b>{{ $r->patient->name }}</b></td>
                     <td>
-                        <span class="badge">{{ $r->predicted_diagnosis ?? '—' }}</span>
-                        @if ($r->confidence !== null)<span class="pct">{{ round($r->confidence) }}%</span>@endif
+                        @include('partials.prediction', ['reg' => $r])
                     </td>
                     <td>
-                        <span class="badge {{ $r->status === 'selesai' ? '' : 'badge-wait' }}">{{ $r->status === 'selesai' ? 'Selesai' : 'Menunggu' }}</span>
+                        @include('partials.status', ['status' => $r->status])
                     </td>
                 </tr>
             @endforeach

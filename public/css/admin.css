@@ -80,3 +80,13 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     .cols { grid-template-columns: 1fr; }
     .panel { overflow-x: auto; }
 }
+
+/* Tambahan: halaman dokter, rekam medis, laporan */
+.btn-soft { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-soft); }
+.btn-soft:hover { background: #cdebe6; border-color: #cdebe6; }
+.kpi strong.kpi-text { font-size: 19px; padding-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpi .hint { display: block; font-style: normal; font-size: 11px; color: var(--ink-soft); font-weight: 600; }
+.hint { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+.text-block { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.tbl tr.row-next td { background: #fffaf0; }
+.toolbar form { flex-wrap: wrap; }

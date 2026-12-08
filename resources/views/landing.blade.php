@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('clinic.name') }} — Klinik Gigi Keluarga</title>
     <meta name="description" content="Fatie Dental Care: perawatan gigi dan mulut yang nyaman, aman, dan terjangkau untuk seluruh keluarga.">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
@@ -20,7 +21,7 @@
 <header class="nav">
     <div class="wrap">
         <a href="#beranda" class="logo">
-            <span class="logo-mark">{!! $tooth !!}</span>
+            <img src="{{ asset('images/logo-fatie.png') }}" alt="Logo Fatie Dental Care" class="logo-img">
             <span>Fatie Dental<small>Care</small></span>
         </a>
         <nav class="nav-links">
@@ -191,7 +192,7 @@
     <div class="wrap">
         <div class="foot-grid">
             <div>
-                <div class="logo"><span class="logo-mark">{!! $tooth !!}</span><span>Fatie Dental</span></div>
+                <div class="logo"><span class="logo-img-wrap"><img src="{{ asset('images/logo-fatie.png') }}" alt="Logo Fatie Dental Care" class="logo-img"></span><span>Fatie Dental</span></div>
                 <p>Klinik perawatan gigi dan mulut untuk Anda dan keluarga.</p>
             </div>
             <div>
