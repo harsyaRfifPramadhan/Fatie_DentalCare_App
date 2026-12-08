@@ -78,6 +78,9 @@ h2.title { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; font-weight: 800
 .cta-box h2 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
 .cta-box p { font-size: 13px; opacity: .9; }
 .cta-box .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
+.cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta-box .btn.btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.cta-box .btn.btn-ghost:hover { background: rgba(255,255,255,.12); }
 
 /* Footer */
 footer { background: var(--ink); color: #c9dadb; padding: 52px 0 24px; font-size: 13px; }

@@ -30,10 +30,11 @@
             <a href="#layanan">Layanan</a>
             <a href="#alur">Alur Pelayanan</a>
             <a href="#kontak">Kontak</a>
+            <a href="{{ route('register.create') }}">Daftar Online</a>
         </nav>
         <div class="nav-actions">
             <a href="{{ route('login') }}" class="btn btn-outline">Login Staf</a>
-            <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn btn-primary">Hubungi Kami</a>
+            <a href="{{ route('register.create') }}" class="btn btn-primary">Daftar Online</a>
         </div>
     </div>
 </header>
@@ -46,8 +47,8 @@
             <h1>Senyum Sehat, <em>Hidup Lebih Bahagia</em></h1>
             <p>Fatie Dental Care hadir memberikan perawatan gigi dan mulut yang nyaman, aman, dan terjangkau untuk Anda dan seluruh keluarga.</p>
             <div class="hero-btns">
-                <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn btn-primary">Jadwalkan Konsultasi →</a>
-                <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+                <a href="{{ route('register.create') }}" class="btn btn-primary">Daftar Online Sekarang →</a>
+                <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn btn-outline">Tanya via WhatsApp</a>
             </div>
         </div>
         <div class="hero-art">
@@ -141,7 +142,7 @@
         <h2 class="title" style="margin-bottom:30px">Mudah, Cepat, dan Tertata</h2>
         <div class="grid-4">
             @foreach ([
-                ['Daftar di Resepsionis', 'Sampaikan nama, nomor telepon, dan keluhan Anda kepada admin klinik.'],
+                ['Daftar Online / Resepsionis', 'Isi formulir pendaftaran online atau datang ke resepsionis, lalu admin mengonfirmasi jadwal Anda.'],
                 ['Keluhan Dianalisis', 'Sistem membantu mengelompokkan keluhan menjadi diagnosa awal.'],
                 ['Dokter Bersiap', 'Dokter menyiapkan alat dan estimasi waktu sesuai diagnosa awal.'],
                 ['Pemeriksaan & Tindakan', 'Anda diperiksa dan hasilnya tercatat di rekam medis digital.'],
@@ -180,9 +181,12 @@
         <div class="cta-box">
             <div>
                 <h2>Siap Memiliki Senyum yang Lebih Sehat?</h2>
-                <p>Hubungi kami untuk menjadwalkan konsultasi di Fatie Dental Care.</p>
+                <p>Daftar online sekarang, pilih jam yang tersedia, dan kami konfirmasi via WhatsApp.</p>
             </div>
-            <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn">Hubungi via WhatsApp</a>
+            <div class="cta-btns">
+                <a href="{{ route('register.create') }}" class="btn">Daftar Online</a>
+                <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn btn-ghost">Hubungi via WhatsApp</a>
+            </div>
         </div>
     </div>
 </section>
@@ -201,6 +205,7 @@
                     <li><a href="#beranda">Beranda</a></li>
                     <li><a href="#tentang">Tentang</a></li>
                     <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="{{ route('register.create') }}">Daftar Online</a></li>
                     <li><a href="{{ route('login') }}">Login Staf</a></li>
                 </ul>
             </div>

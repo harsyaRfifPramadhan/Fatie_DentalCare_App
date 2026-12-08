@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\Registration;
 use App\Models\TrainingData;
 use App\Services\NaiveBayesClassifier;
+use App\Services\OnlineRegistrationGuard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,13 +18,23 @@ class RegistrationController extends Controller
     public function index(Request $request): View
     {
         $date = $request->query('date', now()->toDateString());
+        $pending = $request->boolean('pending');
 
-        $registrations = Registration::with('patient')
-            ->whereDate('visit_date', $date)
+        // Pendaftaran online yang belum dikonfirmasi admin (semua tanggal mendatang)
+        $pendingQuery = fn () => Registration::where('source', 'online')->whereNull('verified_at')
+            ->where('status', 'menunggu')->whereDate('visit_date', '>=', now()->toDateString());
+
+        $registrations = ($pending ? $pendingQuery()->orderBy('visit_date') : Registration::whereDate('visit_date', $date))
+            ->with('patient', 'medicalRecord')
             ->orderBy('visit_time')
             ->get();
 
-        return view('admin.registrations.index', compact('registrations', 'date'));
+        return view('admin.registrations.index', [
+            'registrations' => $registrations,
+            'date' => $date,
+            'pending' => $pending,
+            'pendingCount' => $pendingQuery()->count(),
+        ]);
     }
 
     public function create(): View
@@ -60,6 +71,10 @@ class RegistrationController extends Controller
             Registration::create([
                 'patient_id' => $patient->id,
                 'admin_id' => $adminId,
+                'source' => 'admin',
+                'phone_normalized' => OnlineRegistrationGuard::normalizePhone($data['phone']),
+                'verified_at' => now(),
+                'verified_by' => $adminId,
                 'visit_date' => $data['visit_date'],
                 'visit_time' => $data['visit_time'],
                 'complaint' => $data['complaint'],
@@ -73,6 +88,14 @@ class RegistrationController extends Controller
         return redirect()
             ->route('admin.registrations.index', ['date' => $data['visit_date']])
             ->with('success', 'Pendaftaran dan Klasifikasi Berhasil');
+    }
+
+    /** Konfirmasi pendaftaran online (setelah admin menghubungi pasien via WhatsApp/telepon) */
+    public function confirm(Request $request, Registration $registration): RedirectResponse
+    {
+        $registration->update(['verified_at' => now(), 'verified_by' => $request->user()->id]);
+
+        return back()->with('success', "Pendaftaran {$registration->booking_code} ({$registration->patient->name}) dikonfirmasi dan masuk antrean dokter.");
     }
 
     /** Batalkan pendaftaran yang belum diperiksa */

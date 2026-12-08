@@ -19,6 +19,7 @@ class ReportController extends Controller
 
         $rows = Registration::with('patient', 'medicalRecord.doctor')
             ->whereBetween('visit_date', [$from, $to])
+            ->whereNotNull('verified_at')
             ->when(in_array($status, ['menunggu', 'selesai'], true), fn ($q) => $q->where('status', $status))
             ->orderBy('visit_date')->orderBy('visit_time')
             ->get();

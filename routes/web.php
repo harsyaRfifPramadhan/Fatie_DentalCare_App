@@ -9,11 +9,18 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Dokter\ExaminationController;
 use App\Http\Controllers\Dokter\QueueController;
 use App\Http\Controllers\MedicalRecordController;
+use App\Http\Controllers\OnlineRegistrationController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Publik ----------
 Route::view('/', 'landing')->name('landing');
+
+// Pendaftaran online pasien (dibatasi: 6 kirim / 10 menit / IP; cek slot 60 / menit / IP)
+Route::get('/daftar', [OnlineRegistrationController::class, 'create'])->name('register.create');
+Route::post('/daftar', [OnlineRegistrationController::class, 'store'])->middleware('throttle:6,10')->name('register.store');
+Route::get('/daftar/slot', [OnlineRegistrationController::class, 'slots'])->middleware('throttle:60,1')->name('register.slots');
+Route::get('/daftar/berhasil', [OnlineRegistrationController::class, 'success'])->name('register.success');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.attempt');
@@ -29,6 +36,7 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])
         Route::get('/pendaftaran', [RegistrationController::class, 'index'])->name('registrations.index');
         Route::get('/pendaftaran/baru', [RegistrationController::class, 'create'])->name('registrations.create');
         Route::post('/pendaftaran', [RegistrationController::class, 'store'])->name('registrations.store');
+        Route::post('/pendaftaran/{registration}/konfirmasi', [RegistrationController::class, 'confirm'])->name('registrations.confirm');
         Route::delete('/pendaftaran/{registration}', [RegistrationController::class, 'destroy'])->name('registrations.destroy');
 
         Route::get('/pasien', [PatientController::class, 'index'])->name('patients.index');

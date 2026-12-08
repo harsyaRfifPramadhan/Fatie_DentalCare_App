@@ -129,3 +129,28 @@ php artisan migrate:fresh --seed               # kosongkan lagi (hanya akun + da
 ## Belum dikerjakan
 
 Pembayaran Midtrans (di luar use case pada desaindanalur).
+
+## Tahap 3 — Pendaftaran online pasien + anti-spam (sudah diterapkan)
+
+- Halaman publik **`/daftar`** (tombol "Daftar Online" di navbar, hero, CTA, dan footer landing page).
+- Pasien mengisi nama, nomor HP/WA, tanggal, **slot jam** (kuota per slot ditampilkan), keluhan → Naive Bayes otomatis
+  mengklasifikasikan keluhan → muncul **kode booking** (mis. `FDC-261208-8B78`) + tombol konfirmasi via WhatsApp.
+- Pendaftaran online berstatus **"Belum dikonfirmasi"** dan **tidak masuk antrean dokter** sebelum admin menekan
+  **Konfirmasi** (menu Pendaftaran → "Online belum dikonfirmasi"; tombol WA membuka chat ke pasien). Spam cukup di-**Tolak**.
+
+### Lapisan anti-spam
+| # | Lapisan | Letak |
+|---|---|---|
+| 1 | Rate limit: maks 6 kirim / 10 menit / IP (HTTP 429) | `routes/web.php` (`throttle:6,10`) |
+| 2 | Honeypot (field tersembunyi `website`) | `register/create.blade.php` + controller |
+| 3 | Time-trap: form diisi < 5 detik = bot | `min_fill_seconds` |
+| 4 | Captcha hitungan sekali pakai (tanpa layanan luar) | session `reg_captcha` |
+| 5 | Validasi nomor HP Indonesia + normalisasi (`+62`/`62`/`08`, spasi, strip) | `OnlineRegistrationGuard` |
+| 6 | 1 nomor = 1 antrean per tanggal; maks 2 antrean aktif per nomor | `max_pending_per_phone` |
+| 7 | Maks 5 pendaftaran online per IP per hari | `max_per_ip_per_day` |
+| 8 | Kuota slot (2 pasien/30 menit), hari tutup, maks 14 hari ke depan, min 1 jam sebelum slot | `config/clinic.php` → `online` |
+| 9 | Keluhan menolak tautan/HTML; nama hanya huruf | validasi controller |
+| 10 | Kunci baris (`lockForUpdate`) agar kuota tidak jebol saat daftar bersamaan | transaksi DB |
+| 11 | **Konfirmasi admin** sebelum masuk antrean dokter | `verified_at` |
+
+Semua angka bisa diubah di `config/clinic.php` bagian `online`. Matikan pendaftaran online: `ONLINE_REGISTRATION=false` di `.env`.

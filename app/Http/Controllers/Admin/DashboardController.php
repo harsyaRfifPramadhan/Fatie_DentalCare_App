@@ -24,6 +24,8 @@ class DashboardController extends Controller
             'queue' => $queue,
             'queueDone' => $queue->where('status', 'selesai')->count(),
             'trainingCount' => TrainingData::count(),
+            'pendingOnline' => Registration::where('source', 'online')->whereNull('verified_at')
+                ->where('status', 'menunggu')->whereDate('visit_date', '>=', $today)->count(),
         ]);
     }
 }

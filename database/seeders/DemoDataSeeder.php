@@ -8,6 +8,7 @@ use App\Models\Registration;
 use App\Models\TrainingData;
 use App\Models\User;
 use App\Services\NaiveBayesClassifier;
+use App\Services\OnlineRegistrationGuard;
 use Illuminate\Database\Seeder;
 
 /**
@@ -49,6 +50,10 @@ class DemoDataSeeder extends Seeder
             $reg = Registration::create([
                 'patient_id' => $patient->id,
                 'admin_id' => $admin?->id,
+                'source' => 'admin',
+                'phone_normalized' => OnlineRegistrationGuard::normalizePhone($phone),
+                'verified_at' => now(),
+                'verified_by' => $admin?->id,
                 'visit_date' => $today->copy()->subDays($daysAgo)->toDateString(),
                 'visit_time' => $time,
                 'complaint' => $complaint,

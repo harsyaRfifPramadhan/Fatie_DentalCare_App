@@ -14,7 +14,7 @@
             @foreach ($rows as $r)
                 <tr>
                     <td>{{ $r->time_label }}</td>
-                    <td><b>{{ $r->patient->name }}</b></td>
+                    <td><b>{{ $r->patient->name }}</b> @include('partials.source', ['reg' => $r])</td>
                     <td>
                         @include('partials.prediction', ['reg' => $r])
                     </td>

@@ -16,6 +16,7 @@ class QueueController extends Controller
 
         $queue = Registration::with('patient', 'medicalRecord')
             ->whereDate('visit_date', $date)
+            ->whereNotNull('verified_at') // pendaftaran online wajib dikonfirmasi admin dulu
             ->orderBy('visit_time')
             ->get();
 

@@ -28,7 +28,7 @@ img, svg { max-width: 100%; display: block; }
 
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 10px 20px; border-radius: 999px; font: 600 14px/1 inherit; cursor: pointer;
+    padding: 10px 20px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; cursor: pointer;
     border: 1.5px solid var(--teal); transition: .15s;
 }
 .btn-primary { background: var(--teal); color: #fff; }
@@ -49,7 +49,7 @@ img, svg { max-width: 100%; display: block; }
 .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .field input, .field select, .field textarea {
     width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px;
-    font: 500 14px inherit; color: var(--ink); background: #fff; outline: none; transition: .15s;
+    font-family: inherit; font-weight: 500; font-size: 14px; color: var(--ink); background: #fff; outline: none; transition: .15s;
 }
 .field textarea { resize: vertical; min-height: 96px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
